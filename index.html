@@ -57,52 +57,31 @@
       <div class="brand"><span class="brand-mark">e</span> entre panas</div>
       <span class="nav-tag">tu grupo, tus reglas</span>
     </nav>
-    <main>
-      <section class="hero">
-        <div class="eyebrow">✦ el chisme, pero en encuesta</div>
-        <h1>Encuesta para<br><span>tus amigos!</span></h1>
-        <p class="intro">¿quién conoce mejor al grupo? ¿quién siempre llega tarde? arma el debate, voten y descubran qué tan sincronizados están. cero dramas… bueno, casi.</p>
-        <div class="features">
-          <div class="feature"><b>✳</b> preguntas divertidas</div>
-          <div class="feature"><b>♡</b> fácil de responder</div>
-          <div class="feature"><b>↗</b> para compartir</div>
-        </div>
-        <p class="mini-note">un rincón para las amistades, las teorías del grupo y esas respuestas que nadie se esperaba.</p>
-      </section>
-      <section class="card" aria-label="Encuesta de ejemplo">
-        <div class="card-top"><span class="card-label">encuesta destacada · 01</span><span class="live">● ¡a votar!</span></div>
-        <h2 class="question">¿quién del grupo sobreviviría mejor en una isla desierta?</h2>
-        <p class="sub">elige a tu candidato. no se aceptan reclamos después.</p>
-        <div class="options" id="options">
-          <button class="option" type="button" aria-pressed="false"><span class="letter">a</span><span class="option-text">la persona más ingeniosa</span><span class="radio"></span></button>
-          <button class="option" type="button" aria-pressed="false"><span class="letter">b</span><span class="option-text">quien siempre tiene un plan</span><span class="radio"></span></button>
-          <button class="option" type="button" aria-pressed="false"><span class="letter">c</span><span class="option-text">el que hace amigos hasta con un coco</span><span class="radio"></span></button>
-          <button class="option" type="button" aria-pressed="false"><span class="letter">d</span><span class="option-text">nadie: nos vemos en el más allá</span><span class="radio"></span></button>
-        </div>
-        <button class="vote" id="vote" type="button" disabled>elegir mi respuesta</button>
-        <div class="result" id="result" role="status"><strong>¡voto anotado en esta demo!</strong> esta página todavía no envía respuestas a un servidor. cuando conectemos una base de datos, podrán votar todos y ver resultados reales.</div>
-        <p class="privacy">sin inicio de sesión · sin pedir contraseñas · solo diversión</p>
+    <main style="display:flex;justify-content:center;min-height:calc(100vh - 160px);padding:45px 0 70px">
+      <section class="card" aria-label="inicio de sesión de demostración" style="width:min(100%,440px);align-self:center">
+        <div class="card-top"><span class="card-label">entre panas</span><span class="live">demo visual</span></div>
+        <h1 style="font-size:32px;letter-spacing:-1.4px;margin:8px 0 10px">Inicia Sesión</h1>
+        <p class="sub" style="line-height:1.6">esta es una maqueta de muestra. no necesitas una cuenta para verla.</p>
+        <form id="login-form" autocomplete="off">
+          <label for="username" style="display:block;font-size:13px;font-weight:700;margin:18px 0 8px">nombre de usuario</label>
+          <input id="username" name="username" type="text" placeholder="escribe un nombre de usuario" autocomplete="off" style="width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;outline-color:#8c6af0">
+          <label for="password" style="display:block;font-size:13px;font-weight:700;margin:17px 0 8px">contraseña de prueba</label>
+          <input id="password" name="password" type="password" placeholder="no uses tu contraseña real" autocomplete="new-password" style="width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;outline-color:#8c6af0">
+          <button class="vote" type="submit">continuar</button>
+        </form>
+        <div class="result" id="demo-message" role="status"><strong>esto es solo una demostración.</strong> no se inició ninguna sesión y los datos no se enviaron ni guardaron.</div>
+        <p class="privacy">maqueta visual · no ingreses contraseñas reales</p>
       </section>
     </main>
     <footer class="bottom"><span>hecho para amistades con demasiado lore.</span><strong>entre panas · 2026</strong></footer>
   </div>
   <script>
-    const options = [...document.querySelectorAll('.option')];
-    const vote = document.getElementById('vote');
-    const result = document.getElementById('result');
-    let selected = -1;
-    options.forEach((option, index) => option.addEventListener('click', () => {
-      selected = index;
-      options.forEach((item, i) => item.setAttribute('aria-pressed', String(i === selected)));
-      vote.disabled = false;
-      vote.textContent = 'elegir mi respuesta';
-      result.classList.remove('show');
-    }));
-    vote.addEventListener('click', () => {
-      if (selected < 0) return;
-      result.classList.add('show');
-      vote.textContent = '¡respuesta seleccionada!';
-      vote.disabled = true;
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('demo-message');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      message.classList.add('show');
+      form.querySelector('button').textContent = 'demo completada';
     });
   </script>
 </body>
