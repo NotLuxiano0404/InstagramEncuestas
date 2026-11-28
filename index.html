@@ -1,239 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ff">
-  <meta name="description" content="Maqueta visual de inicio de sesión para Entre Panas.">
+  <meta name="description" content="Entre Panas - interfaz de demostración">
   <title>Entre Panas | Inicia sesión</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #28223b;
-      --muted: #756f85;
-      --purple: #7655e8;
-      --pink: #e879ae;
-      --line: #e9e5f1;
-      --surface: #ffffff;
-      --background: #f8f6ff;
+    * {
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; }
-
     body {
-      min-width: 320px;
       min-height: 100vh;
       margin: 0;
       padding: 24px;
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 12%, #eee6ff 0, transparent 34%),
-        radial-gradient(ellipse at 90% 85%, #ffe8f2 0, transparent 32%),
-        var(--background);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f3edff, #fff5fa);
+      color: #29233b;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    button, input { font: inherit; }
-
-    .layout {
-      width: min(100%, 430px);
+    .container {
+      width: 100%;
+      max-width: 420px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 11px;
+      gap: 10px;
       margin-bottom: 22px;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.7px;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 13px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      box-shadow: 0 7px 18px #a78bea55;
+      background: linear-gradient(135deg, #7959e9, #ed78ad);
+      color: #ffffff;
     }
 
     .card {
       padding: 32px;
-      border: 1px solid #eee9f5;
-      border-radius: 24px;
-      background: var(--surface);
-      box-shadow: 0 22px 70px #4b32751a;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 10px;
-      border: 1px solid #e7ddff;
-      border-radius: 99px;
-      color: #7050d6;
-      background: #f3efff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
+      border: 1px solid #eee8f5;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 18px 55px rgba(63, 42, 103, 0.12);
     }
 
     h1 {
-      margin: 18px 0 8px;
-      font-size: clamp(27px, 7vw, 34px);
-      line-height: 1.15;
-      letter-spacing: -1.3px;
+      margin: 0 0 9px;
+      font-size: 30px;
+      letter-spacing: -1px;
     }
 
-    .intro {
+    .description {
       margin: 0 0 25px;
-      color: var(--muted);
+      color: #777184;
       font-size: 14px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
-    .field { margin-top: 18px; }
+    .field {
+      margin-bottom: 18px;
+    }
 
     label {
       display: block;
       margin-bottom: 8px;
       font-size: 13px;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     input {
       width: 100%;
-      min-height: 49px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid #e8e2ef;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #29233b;
+      font: inherit;
       outline: none;
-      color: var(--ink);
-      background: #fff;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
-
-    input::placeholder { color: #aaa4b5; }
 
     input:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px #7655e822;
+      border-color: #8a6be9;
+      box-shadow: 0 0 0 3px rgba(138, 107, 233, 0.14);
     }
 
-    .hint {
-      margin: 8px 0 0;
-      color: #8b8598;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .submit {
+    .button {
       width: 100%;
-      min-height: 49px;
-      margin-top: 23px;
-      padding: 13px 16px;
+      padding: 15px;
       border: 0;
-      border-radius: 12px;
-      color: #fff;
-      background: linear-gradient(100deg, #7959e9, #c263d7 58%, #ed78ad);
-      box-shadow: 0 10px 22px #9869db38;
-      font-weight: 800;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #7959e9, #ed78ad);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: filter 150ms ease, transform 150ms ease;
     }
 
-    .submit:hover {
+    .button:hover {
       filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .submit:focus-visible {
-      outline: 3px solid #7655e866;
-      outline-offset: 3px;
     }
 
     .notice {
       display: none;
       margin: 17px 0 0;
-      padding: 13px 14px;
-      border: 1px solid #d9eee2;
-      border-radius: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f1faf4;
       color: #286544;
-      background: #f0faf4;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .notice.visible { display: block; }
-
-    .privacy {
-      margin: 17px 0 0;
-      color: #8b8598;
-      font-size: 11px;
-      line-height: 1.6;
-      text-align: center;
+    .notice.visible {
+      display: block;
     }
 
-    footer {
-      margin-top: 19px;
-      color: #8b8598;
+    .footer {
+      margin-top: 18px;
+      color: #898395;
       font-size: 11px;
       text-align: center;
     }
 
-    a {
-      color: #7050d6;
-      font-weight: 700;
+    .footer a {
+      color: #7655e8;
       text-decoration: none;
+      font-weight: 700;
     }
 
-    a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
 
-    @media (max-width: 420px) {
-      body { padding: 16px; }
-      .card { padding: 25px 21px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      .card {
+        padding: 25px 21px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="layout">
-    <div class="brand" aria-label="Entre Panas">
-      <span class="brand-mark" aria-hidden="true">e</span>
+  <main class="container">
+    <div class="brand">
+      <span class="brand-icon">e</span>
       <span>entre panas</span>
     </div>
 
-    <section class="card" aria-labelledby="page-title">
-      <span class="eyebrow">maqueta de demostración</span>
-      <h1 id="page-title">inicia sesión</h1>
-      <p class="intro">
-        esta es una vista de prueba de entre panas. puedes probar el formulario
-        con datos inventados; no necesitas una cuenta.
-      </p>
+    <section class="card">
+      <h1>inicia sesión</h1>
+      <p class="description">bienvenido a entre panas.</p>
 
-      <form id="demo-form">
+      <form id="login-form">
         <div class="field">
           <label for="username">nombre de usuario</label>
           <input
             id="username"
             name="username"
             type="text"
-            placeholder="por ejemplo, usuario123"
+            placeholder="escribe tu nombre de usuario"
             autocomplete="off"
-            maxlength="40"
             required
           >
         </div>
@@ -244,44 +182,33 @@
             id="password"
             name="password"
             type="password"
-            placeholder="escribe cualquier texto de prueba"
+            placeholder="contraseña de demostración"
             autocomplete="new-password"
-            maxlength="40"
             required
-            aria-describedby="password-hint"
           >
-          <p class="hint" id="password-hint">no escribas una contraseña que uses en otros sitios.</p>
         </div>
 
-        <button class="submit" type="submit">probar maqueta</button>
+        <button class="button" type="submit">continuar</button>
       </form>
 
-      <p class="notice" id="notice" role="status" aria-live="polite">
-        demostración completada. no se inició ninguna sesión y los campos se
-        limpiaron; la información no se envió ni se guardó.
-      </p>
-
-      <p class="privacy">
-        maqueta visual solamente · no recopila datos · no usa inicio de sesión de terceros
+      <p class="notice" id="notice" role="status">
+        esta es solo una demostración. no se inició sesión y los datos no se enviaron ni guardaron.
       </p>
     </section>
 
-    <footer>
-      proyecto de demostración ·
+    <footer class="footer">
       <a href="https://github.com/NotLuxiano0404/InstagramEncuestas" target="_blank" rel="noopener noreferrer">@GitHub</a>
     </footer>
   </main>
 
   <script>
-    'use strict';
+    const form = document.getElementById("login-form");
+    const notice = document.getElementById("notice");
 
-    const form = document.getElementById('demo-form');
-    const notice = document.getElementById('notice');
-
-    form.addEventListener('submit', (event) => {
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
       form.reset();
-      notice.classList.add('visible');
+      notice.classList.add("visible");
     });
   </script>
 </body>
